@@ -3,7 +3,8 @@ export type CookbookEntryId =
   | 'garlic-bruschetta'
   | 'lemon-cookies'
   | 'chinese-fried-rice'
-  | 'crepes';
+  | 'crepes'
+  | 'pizza';
 
 export interface IngredientSticker {
   id: string;
@@ -251,5 +252,62 @@ export interface CrepeRecipe {
     description: string;
   }[];
   summary: string;
+}
+
+export interface PizzaRecipe {
+  id: 'pizza';
+  title: string;
+  author: string;
+  course: string;
+  date: string;
+  groupMembers: string[];
+  pageMembers: {
+    recipe: string;
+    grocery: string;
+    tools: string;
+    terms: string;
+    research: string;
+  };
+  prepTime: string;
+  bakeTime: string;
+  ovenTemp: string;
+  slideshow: SlideImage[];
+  ingredientStickers: IngredientSticker[];
+  likes: {
+    title: string;
+    description: string;
+  }[];
+  dislikes: {
+    title: string;
+    description: string;
+  }[];
+  summary: string;
+  doughIngredients: { name: string; amount: string; note?: string }[];
+  toppingGroups: {
+    category: string;
+    subtitle?: string;
+    items: { name: string; amount: string; note?: string }[];
+  }[];
+  dayOneDoughSteps: string[];
+  dayOneToppingsSteps: string[];
+  dayTwoSteps: string[];
+  groceryOrder: {
+    dairy: string[];
+    baking: string[];
+    fruit: string[];
+    vegetables: string[];
+    other: string[];
+  };
+  collectedTools: CollectedTool[];
+  cookingTerms: CookingTerm[];
+  research: {
+    origin: string;
+    whyPeopleLikePizza: string;
+    topFiveOrders: string[];
+    topFiveToppings: string[];
+    homeAloneMovie: string;
+    mostEatenRecord: string;
+    biggestPizzaRecord: string;
+  };
 }
 

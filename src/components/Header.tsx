@@ -45,7 +45,9 @@ export const Header: React.FC<Props> = ({
                 ? '🍋'
                 : currentEntry === 'chinese-fried-rice'
                 ? '🍚'
-                : '🍓'}
+                : currentEntry === 'crepes'
+                ? '🍓'
+                : '🍕'}
             </div>
             <div className="min-w-0">
               <h1 className="font-bubble text-xs sm:text-base md:text-lg font-black tracking-tight text-neutral-900 truncate">
@@ -59,65 +61,77 @@ export const Header: React.FC<Props> = ({
         </div>
 
         {/* Right: Compact Entry Switcher Pills */}
-        <div className="flex items-center gap-1 bg-neutral-100/90 p-1 rounded-xl border border-neutral-300 flex-shrink-0">
+        <div className="flex items-center gap-1 bg-neutral-100/90 p-1 rounded-xl border border-neutral-300 flex-shrink-0 overflow-x-auto scrollbar-none max-w-full">
           <button
             onClick={() => onSelectEntry('banana-cookies')}
-            className={`px-2 sm:px-2.5 py-1 rounded-lg font-bubble text-[11px] sm:text-xs font-bold transition-all cursor-pointer flex items-center gap-1 ${
+            className={`px-2 py-1 rounded-lg font-bubble text-[11px] sm:text-xs font-bold transition-all cursor-pointer flex items-center gap-1 flex-shrink-0 ${
               currentEntry === 'banana-cookies'
                 ? 'bg-amber-400 text-black shadow-xs font-extrabold'
                 : 'text-neutral-600 hover:text-black'
             }`}
           >
             <span>🍌</span>
-            <span className="hidden sm:inline">Banana</span>
+            <span className="hidden lg:inline">Banana</span>
           </button>
 
           <button
             onClick={() => onSelectEntry('garlic-bruschetta')}
-            className={`px-2 sm:px-2.5 py-1 rounded-lg font-bubble text-[11px] sm:text-xs font-bold transition-all cursor-pointer flex items-center gap-1 ${
+            className={`px-2 py-1 rounded-lg font-bubble text-[11px] sm:text-xs font-bold transition-all cursor-pointer flex items-center gap-1 flex-shrink-0 ${
               currentEntry === 'garlic-bruschetta'
                 ? 'bg-emerald-400 text-black shadow-xs font-extrabold'
                 : 'text-neutral-600 hover:text-black'
             }`}
           >
             <span>🥖</span>
-            <span className="hidden sm:inline">Bruschetta</span>
+            <span className="hidden lg:inline">Bruschetta</span>
           </button>
 
           <button
             onClick={() => onSelectEntry('lemon-cookies')}
-            className={`px-2 sm:px-2.5 py-1 rounded-lg font-bubble text-[11px] sm:text-xs font-bold transition-all cursor-pointer flex items-center gap-1 ${
+            className={`px-2 py-1 rounded-lg font-bubble text-[11px] sm:text-xs font-bold transition-all cursor-pointer flex items-center gap-1 flex-shrink-0 ${
               currentEntry === 'lemon-cookies'
                 ? 'bg-yellow-400 text-black shadow-xs font-extrabold'
                 : 'text-neutral-600 hover:text-black'
             }`}
           >
             <span>🍋</span>
-            <span className="hidden sm:inline">Lemon</span>
+            <span className="hidden lg:inline">Lemon</span>
           </button>
 
           <button
             onClick={() => onSelectEntry('chinese-fried-rice')}
-            className={`px-2 sm:px-2.5 py-1 rounded-lg font-bubble text-[11px] sm:text-xs font-bold transition-all cursor-pointer flex items-center gap-1 ${
+            className={`px-2 py-1 rounded-lg font-bubble text-[11px] sm:text-xs font-bold transition-all cursor-pointer flex items-center gap-1 flex-shrink-0 ${
               currentEntry === 'chinese-fried-rice'
                 ? 'bg-orange-400 text-black shadow-xs font-extrabold'
                 : 'text-neutral-600 hover:text-black'
             }`}
           >
             <span>🍚</span>
-            <span className="hidden sm:inline">Fried Rice</span>
+            <span className="hidden lg:inline">Fried Rice</span>
           </button>
 
           <button
             onClick={() => onSelectEntry('crepes')}
-            className={`px-2 sm:px-2.5 py-1 rounded-lg font-bubble text-[11px] sm:text-xs font-bold transition-all cursor-pointer flex items-center gap-1 ${
+            className={`px-2 py-1 rounded-lg font-bubble text-[11px] sm:text-xs font-bold transition-all cursor-pointer flex items-center gap-1 flex-shrink-0 ${
               currentEntry === 'crepes'
                 ? 'bg-rose-400 text-black shadow-xs font-extrabold'
                 : 'text-neutral-600 hover:text-black'
             }`}
           >
             <span>🍓</span>
-            <span className="hidden sm:inline">Crepes</span>
+            <span className="hidden lg:inline">Crepes</span>
+          </button>
+
+          <button
+            onClick={() => onSelectEntry('pizza')}
+            className={`px-2 py-1 rounded-lg font-bubble text-[11px] sm:text-xs font-bold transition-all cursor-pointer flex items-center gap-1 flex-shrink-0 ${
+              currentEntry === 'pizza'
+                ? 'bg-red-400 text-black shadow-xs font-extrabold'
+                : 'text-neutral-600 hover:text-black'
+            }`}
+          >
+            <span>🍕</span>
+            <span className="hidden lg:inline">Pizza</span>
           </button>
         </div>
 
