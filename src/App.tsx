@@ -12,16 +12,18 @@ import { LemonCookiePage } from './components/LemonCookiePage';
 import { FriedRicePage } from './components/FriedRicePage';
 import { CrepePage } from './components/CrepePage';
 import { PizzaPage } from './components/PizzaPage';
+import { ShortbreadPage } from './components/ShortbreadPage';
 import { BANANA_COOKIE_RECIPE } from './data/bananaCookieRecipe';
 import { BRUSCHETTA_RECIPE } from './data/bruschettaRecipe';
 import { LEMON_COOKIE_RECIPE } from './data/lemonCookieRecipe';
 import { FRIED_RICE_RECIPE } from './data/friedRiceRecipe';
 import { CREPE_RECIPE } from './data/crepeRecipe';
 import { PIZZA_RECIPE } from './data/pizzaRecipe';
+import { SHORTBREAD_RECIPE } from './data/shortbreadRecipe';
 import { BananaCookieRecipe, CookbookEntryId } from './types';
 
 const STORAGE_KEY = 'isaiah_gardner_banana_cookie_plated_v9';
-const ENTRY_STORAGE_KEY = 'isaiah_gardner_active_entry_v5';
+const ENTRY_STORAGE_KEY = 'isaiah_gardner_active_entry_v6';
 
 export default function App() {
   const [currentEntry, setCurrentEntry] = useState<CookbookEntryId>(() => {
@@ -33,14 +35,15 @@ export default function App() {
         saved === 'lemon-cookies' ||
         saved === 'chinese-fried-rice' ||
         saved === 'crepes' ||
-        saved === 'pizza'
+        saved === 'pizza' ||
+        saved === 'shortbread-cookies'
       ) {
         return saved;
       }
     } catch (e) {
       console.error(e);
     }
-    return 'pizza'; // Default to the newly added Pizza entry
+    return 'shortbread-cookies'; // Default to the newly added Shortbread Cookies entry
   });
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -101,7 +104,9 @@ export default function App() {
 
         {/* Dynamic Recipe View */}
         <main className="flex-1 pb-16">
-          {currentEntry === 'pizza' ? (
+          {currentEntry === 'shortbread-cookies' ? (
+            <ShortbreadPage recipe={SHORTBREAD_RECIPE} />
+          ) : currentEntry === 'pizza' ? (
             <PizzaPage recipe={PIZZA_RECIPE} />
           ) : currentEntry === 'crepes' ? (
             <CrepePage recipe={CREPE_RECIPE} />
@@ -126,7 +131,9 @@ export default function App() {
               <strong>Food & Cultures: My Cookbook Journey</strong> • Isaiah Gardner
             </span>
             <span className="text-neutral-500">
-              {currentEntry === 'pizza'
+              {currentEntry === 'shortbread-cookies'
+                ? 'Entry #7: Melt-in-Your-Mouth Shortbread Cookies • 9 Slideshow Photos • Dec 4, 2026'
+                : currentEntry === 'pizza'
                 ? 'Entry #6: Homemade Yeast-Dough Pizza • 13 Slideshow Photos • Nov 23, 2026'
                 : currentEntry === 'crepes'
                 ? 'Entry #5: Berry, Banana & Cream Crepes • 8 Slideshow Photos • Nov 12, 2026'

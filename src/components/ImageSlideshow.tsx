@@ -15,9 +15,14 @@ import { SlideImage } from '../types';
 interface Props {
   slides: SlideImage[];
   recipeTitle: string;
+  hideSlideIds?: boolean;
 }
 
-export const ImageSlideshow: React.FC<Props> = ({ slides, recipeTitle }) => {
+export const ImageSlideshow: React.FC<Props> = ({
+  slides,
+  recipeTitle,
+  hideSlideIds = false,
+}) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isZoomOpen, setIsZoomOpen] = useState(false);
   const [zoomLevel, setZoomLevel] = useState(1.3);
@@ -99,7 +104,9 @@ export const ImageSlideshow: React.FC<Props> = ({ slides, recipeTitle }) => {
           <div className="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 z-20 bg-black/85 backdrop-blur-md text-amber-300 border border-white/40 px-2.5 py-1 rounded-lg sm:rounded-xl font-mono text-[10px] sm:text-xs font-bold shadow-sm flex items-center gap-1.5 pointer-events-none">
             <Camera className="w-3 h-3 text-amber-400" />
             <span>
-              {currentIndex + 1}/{slides.length} ({currentSlide.id.toUpperCase()})
+              {hideSlideIds
+                ? `${currentIndex + 1}/${slides.length}`
+                : `${currentIndex + 1}/${slides.length} (${currentSlide.id.toUpperCase()})`}
             </span>
           </div>
 
@@ -166,7 +173,7 @@ export const ImageSlideshow: React.FC<Props> = ({ slides, recipeTitle }) => {
         <div className="px-3.5 py-2.5 sm:px-4 sm:py-3 bg-gradient-to-r from-neutral-900 via-neutral-950 to-neutral-900 border-t-3 border-black text-white flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 min-w-0">
             <span className="px-2 py-0.5 bg-amber-400 text-black font-mono text-[11px] font-black rounded-md flex-shrink-0">
-              {currentSlide.id.toUpperCase()}
+              {hideSlideIds ? `Photo ${currentIndex + 1}` : currentSlide.id.toUpperCase()}
             </span>
             <h4 className="font-bubble text-xs sm:text-sm md:text-base font-bold text-amber-300 truncate">
               {currentSlide.title}
@@ -181,10 +188,12 @@ export const ImageSlideshow: React.FC<Props> = ({ slides, recipeTitle }) => {
 
       </div>
 
-      {/* Thumbnail Selector Strip (dynamically adapts for 4, 5, 6, 8, or 13+ slides) */}
+      {/* Thumbnail Selector Strip (dynamically adapts for 4, 5, 6, 8, 9, or 13+ slides) */}
       <div
         className={`grid ${
-          slides.length === 8
+          slides.length === 9
+            ? 'grid-cols-3 sm:grid-cols-5 lg:grid-cols-9'
+            : slides.length === 8
             ? 'grid-cols-4 sm:grid-cols-8'
             : slides.length > 7
             ? 'grid-cols-4 sm:grid-cols-7 lg:grid-cols-13'
@@ -217,7 +226,7 @@ export const ImageSlideshow: React.FC<Props> = ({ slides, recipeTitle }) => {
               <div className="p-1 sm:p-1.5 bg-white border-t border-black/10">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[10px] font-black text-black">
-                    {slide.id.toUpperCase()}
+                    {hideSlideIds ? `#${idx + 1}` : slide.id.toUpperCase()}
                   </span>
                   {isActive && (
                     <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-500 animate-pulse" />
@@ -247,7 +256,9 @@ export const ImageSlideshow: React.FC<Props> = ({ slides, recipeTitle }) => {
               <span className="text-lg sm:text-xl flex-shrink-0">🔍</span>
               <div className="min-w-0">
                 <span className="font-bubble text-xs sm:text-base font-bold text-amber-300 block truncate">
-                  {recipeTitle} • {currentSlide.title} ({currentSlide.id.toUpperCase()})
+                  {hideSlideIds
+                    ? `${recipeTitle} • ${currentSlide.title} (${currentIndex + 1}/${slides.length})`
+                    : `${recipeTitle} • ${currentSlide.title} (${currentSlide.id.toUpperCase()})`}
                 </span>
               </div>
             </div>

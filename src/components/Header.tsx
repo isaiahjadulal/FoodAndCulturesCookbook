@@ -47,7 +47,9 @@ export const Header: React.FC<Props> = ({
                 ? '🍚'
                 : currentEntry === 'crepes'
                 ? '🍓'
-                : '🍕'}
+                : currentEntry === 'pizza'
+                ? '🍕'
+                : '🍪'}
             </div>
             <div className="min-w-0">
               <h1 className="font-bubble text-xs sm:text-base md:text-lg font-black tracking-tight text-neutral-900 truncate">
@@ -132,6 +134,18 @@ export const Header: React.FC<Props> = ({
           >
             <span>🍕</span>
             <span className="hidden lg:inline">Pizza</span>
+          </button>
+
+          <button
+            onClick={() => onSelectEntry('shortbread-cookies')}
+            className={`px-2 py-1 rounded-lg font-bubble text-[11px] sm:text-xs font-bold transition-all cursor-pointer flex items-center gap-1 flex-shrink-0 ${
+              currentEntry === 'shortbread-cookies'
+                ? 'bg-amber-300 text-black shadow-xs font-extrabold'
+                : 'text-neutral-600 hover:text-black'
+            }`}
+          >
+            <span>🍪</span>
+            <span className="hidden lg:inline">Shortbread</span>
           </button>
         </div>
 

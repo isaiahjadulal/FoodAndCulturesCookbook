@@ -4,7 +4,8 @@ export type CookbookEntryId =
   | 'lemon-cookies'
   | 'chinese-fried-rice'
   | 'crepes'
-  | 'pizza';
+  | 'pizza'
+  | 'shortbread-cookies';
 
 export interface IngredientSticker {
   id: string;
@@ -310,4 +311,36 @@ export interface PizzaRecipe {
     biggestPizzaRecord: string;
   };
 }
+
+export interface ShortbreadRecipe {
+  id: 'shortbread-cookies';
+  title: string;
+  author: string;
+  course: string;
+  date: string;
+  bakeTime: string;
+  restTime: string;
+  slideshow: SlideImage[];
+  ingredientStickers: IngredientSticker[];
+  ingredients: {
+    name: string;
+    note?: string;
+    emoji: string;
+  }[];
+  toolsUsed: {
+    name: string;
+    purpose: string;
+    emoji: string;
+  }[];
+  likes: {
+    title: string;
+    description: string;
+  }[];
+  dislikes: {
+    title: string;
+    description: string;
+  }[];
+  summary: string;
+}
+
 

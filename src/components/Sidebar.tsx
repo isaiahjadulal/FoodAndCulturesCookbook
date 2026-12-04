@@ -66,6 +66,14 @@ const ENTRIES: EntryMeta[] = [
     course: 'Food & Cultures',
     tag: 'Lab #6',
   },
+  {
+    id: 'shortbread-cookies',
+    title: 'Melt-in-Your-Mouth Shortbread Cookies',
+    emoji: '🍪',
+    date: 'Dec 4, 2026',
+    course: 'Food & Cultures',
+    tag: 'Lab #7',
+  },
 ];
 
 interface Props {
@@ -108,7 +116,7 @@ export const Sidebar: React.FC<Props> = ({
                 My Cookbook
               </h2>
               <span className="text-[10px] font-mono text-neutral-500">
-                Isaiah Gardner • 6 Entries
+                Isaiah Gardner • 7 Entries
               </span>
             </div>
           </div>
